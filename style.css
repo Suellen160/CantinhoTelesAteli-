@@ -1,0 +1,338 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif; /* Fonte padrão */
+}
+
+body {
+    color: #333;
+}
+
+/* Classe utilitária para centralizar */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 1. Barra de Aviso e Cabeçalho --- */
+.barra-topo {
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.cabecalho {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* 1. Preparar o container pai */
+.conteudo-header {
+    position: relative; /* Importante para segurar a logo */
+    display: flex;
+    justify-content: flex-end; /* Empurra a busca para a direita, já que a logo vai "flutuar" */
+    align-items: center;
+    height: 80px; /* Altura fixa para a barra ficar magrinha */
+}
+
+/* 2. Fazer a logo flutuar */
+.logo {
+    position: absolute;
+    left: 0;
+    top: -80px; /* Ajuste para descer ou subir a logo */
+    z-index: 10; /* Garante que fique na frente de tudo */
+}
+
+.logo img {
+    max-height: 250px; /* Aqui você pode deixar ELA BEM GRANDE */
+    width: auto;
+}
+
+/* 3. Ajustar a barra de busca para não bater na logo */
+.barra-busca {
+    margin-left: 160px; /* Empurra a busca para não ficar embaixo da logo */
+    /* O restante continua igual */
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+}
+
+.barra-busca input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+}
+
+.barra-busca button {
+    background: white;
+    border: none;
+    padding: 0 15px;
+    color: #B1004B;
+    cursor: pointer;
+}
+
+/* Ícones */
+.icones-usuario a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+    margin-left: 15px;
+}
+.icones-usuario i {
+    color: #B1004B;
+    font-size: 1.1rem;
+}
+
+/*  Navegação */
+.menu-principal {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.menu-principal ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.menu-principal a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.menu-principal a:hover {
+    color: #B1004B;
+}
+
+/* banner */
+.banner-inicio {
+    background-image: url("img/banner_CantinhoTeles\ \(1920\ x\ 800\ px\).jpg");
+    background-size: cover; 
+    background-position: center;
+    height: 500px;         
+    display: flex;       
+    align-items: center;  
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-conteudo { 
+    max-width: 800px;
+    margin: 0 auto; 
+}
+
+.botao-apos-banner {
+    text-align: center;
+    margin-top: 30px;  
+    margin-bottom: 50px;
+}
+
+.btn-ver-produtos {
+    background-color: #B1004B; /* vinho da marca */
+    color: #FFFFFF;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 30px;
+    font-weight: 600;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+.btn-ver-produtos:hover {
+    background-color: #8a003a; /* Vinho mais escuro no hover */
+}
+
+/* Categorias */
+.secao-categorias {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.titulo-secao h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+.titulo-secao p {
+    color: #777;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* Grid de Imagens Redondas */
+.grid-categorias {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card-categoria {
+    text-decoration: none;
+    color: #333;
+    width: 150px;
+}
+
+.imagem-redonda {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid transparent; /* Borda invisível */
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+.imagem-redonda img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card-categoria h3 {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Efeito Hover nas categorias */
+.card-categoria:hover .imagem-redonda {
+    border-color: #B1004B;
+}
+.card-categoria:hover img {
+    transform: scale(1.1);
+}
+
+/* --- Estilos Exclusivos para a Grade de Produtos --- */
+
+/* --- Ajustes Específicos para Páginas de Produtos --- */
+
+/* 1. Aumentar o espaço entre os itens (GAP) */
+.lista-produtos .grid-categorias {
+    gap: 80px; /* Aqui fica bem separado */
+}
+
+/* 2. Destravar o tamanho do cartão (para caber a foto grande) */
+.lista-produtos .card-categoria {
+    width: auto;      /* Remove o limite de 150px da home */
+    max-width: 320px; /* Limite máximo para não ficar gigante */
+}
+
+/* 3. Aumentar a foto quadrada */
+.imagem-quadrada {
+    width: 300px;     /* Foto Grande */
+    height: 300px;
+    margin: 0 auto 15px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.imagem-quadrada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.imagem-quadrada:hover img {
+    transform: scale(1.1);
+}
+/* --- Rodapé (Footer) --- */
+.rodape {
+    background-color: #fdf6f7; /* Fundo clarinho */
+    color: #333;
+    padding-top: 60px;
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Estilo do link de texto do Instagram */
+.link-insta {
+    color: #B1004B; /* Cor vinho */
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.link-insta:hover {
+    text-decoration: underline; /* Sublinha quando passa o mouse */
+}
+
+.footer-col h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+    color: #B1004B; /* Vinho */
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #555;
+}
+
+.footer-bottom {
+    background-color: #B1004B;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8rem;
+}
+
+/* --- Link do Desenvolvedor na barra de baixo --- */
+.footer-bottom a {
+    color: #ffffff; /* Branco para destacar no fundo vinho */
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px dotted #ffffff; /* Um sublinhado discreto */
+    transition: 0.3s;
+}
+
+.footer-bottom a:hover {
+    color: #ffd7e6; /* Um rosa bem clarinho quando passa o mouse */
+    border-bottom: 1px solid #ffd7e6;
+}
+/* Responsivo para Celular */
+@media (max-width: 768px) {
+    .conteudo-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .barra-busca { width: 100%; }
+    .menu-principal ul { flex-direction: column; align-items: center; gap: 15px; }
+}
